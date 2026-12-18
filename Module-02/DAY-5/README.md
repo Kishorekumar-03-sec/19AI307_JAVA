@@ -1,70 +1,58 @@
-# Ex.No:2(E) ACCESS MODIFIERS
-
-## QUESTION:
-Create a class Calculator with: One non-static method add(int a, int b) that returns the sum, One static method info() that says "Calculator is ready".
+# Ex.No:2(E)  SMALLEST ELEMENT IN AN ARRAY
 
 ## AIM:
-To write a Java program that defines a class Calculator with one non-static method for addition and one static method for displaying information.
-
+To write a Java program that reads an array size and elements from the user and then finds and prints the smallest element in the array.
 ## ALGORITHM :
 1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create a class named Calculator.
-4. Define a non-static method add(int a, int b) that returns the sum.
-5. Define a static method info() that prints "Calculator is ready".
-6. In main(), call the static method directly and the non-static method using an object.
-7. Display the result.
-
-
-
-
+2.	Read the size of the array from the user.
+3.	Declare an array of the given size.
+4.	Read the array elements from the user.
+5.	Initialize a variable min with the first element of the array.
+6.	Traverse the array using a loop.
+7.	Compare each element with min. If an element is smaller, update min.
+8.	After the loop ends, print the smallest number.
+9.	End the program.
+	
 
 ## PROGRAM:
  ```
 /*
-Program to implement a Single Array using Java
-Developed by: Kishorekumar S
+Program to implement a variable and operators using Java
+Developed by: Kishorekumar S 
 RegisterNumber: 212224040162
 */
 ```
 
-## SOURCE CODE:
+## Sourcecode.java:
 
 ```
 import java.util.Scanner;
 
-class Calculator {
-
-    // Non-static method to add two numbers
-    int add(int a, int b) {
-        return a + b;
-    }
-
-    // Static method to display info
-    static void info() {
-        System.out.println("Calculator is ready");
-    }
-}
-
-public class Main {
+public class LargestElement {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
-        int num1 = sc.nextInt();
-        int num2 = sc.nextInt();
+        int size = scanner.nextInt();
+        int[] array = new int[size];
 
-        // Call static method
-        Calculator.info();
+        for (int i = 0; i < size; i++) {
+            array[i] = scanner.nextInt();
+        }
 
-        // Create object to call non-static method
-        Calculator calc = new Calculator();
-        int sum = calc.add(num1, num2);
+        int largest = array[0]; // Assume the first element is the largest initially
 
-        System.out.println("Sum: " + sum);
+        for (int i = 1; i < size; i++) {
+            if (array[i] > largest) {
+                largest = array[i];
+            }
+        }
 
-        // Do not close scanner in online judges
+        System.out.println("The largest element in the array is: " + largest);
+
+        scanner.close();
     }
 }
+
 ```
 
 
@@ -73,11 +61,13 @@ public class Main {
 
 ## OUTPUT:
 
-<img width="1242" height="363" alt="image" src="https://github.com/user-attachments/assets/e1390ea8-ebc1-4046-adaa-9d6c83a69a27" />
+<img width="759" alt="image" src="https://github.com/user-attachments/assets/7bb0f0a3-f60f-4e0a-ab84-8e9e3d8bc429" />
 
 
 
 ## RESULT:
-The program successfully demonstrates the use of static and non-static methods in a class.
+Thus the java program successfully reads the array size and elements from the user and correctly finds and prints the smallest number in the array.
+
+
 
 
